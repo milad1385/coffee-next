@@ -6,7 +6,7 @@ import connectToDB from "@/configs/db";
 import UserModel from "@/models/User";
 
 const page = async () => {
-  connectToDB();
+  await connectToDB();
   const users = await UserModel.find({}).sort({ createdAt: -1 }).lean();
 
   return (
