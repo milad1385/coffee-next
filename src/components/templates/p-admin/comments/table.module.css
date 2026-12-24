@@ -188,7 +188,6 @@
   }
 }
 
-
 .answer_contact {
   color: rgb(0, 0, 0);
   background-color: blue !important;
@@ -242,7 +241,6 @@
   color: white;
 }
 
-
 .noExpired {
   background-color: green !important;
   color: white !important;
@@ -251,4 +249,42 @@
 .Expired {
   background-color: red !important;
   color: white !important;
+}
+
+.publish_btn,
+.draft_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.publish_btn {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.publish_btn:hover {
+  background-color: #bbf7d0;
+}
+
+.draft_btn {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.draft_btn:hover {
+  background-color: #fde68a;
+}
+
+.empty_msg {
+  text-align: center;
+  padding: 24px;
+  color: #6b7280;
 }

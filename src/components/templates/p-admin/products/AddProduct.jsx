@@ -22,10 +22,7 @@ function AddProduct() {
     setImages(Array.from(e.target.files));
   };
 
-
-
   const createProduct = async (data) => {
-    console.log(data);
     const formData = new FormData();
     images.forEach((image) => {
       formData.append("images", image);

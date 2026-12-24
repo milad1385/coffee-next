@@ -5,7 +5,7 @@ import AddProduct from "@/components/templates/p-admin/products/AddProduct";
 import connectToDB from "@/configs/db";
 import productsModel from "@/models/Product";
 async function Products() {
-  connectToDB();
+  await connectToDB();
   const products = await productsModel.find({}).sort({ createdAt: -1 });
   return (
     <Layout>

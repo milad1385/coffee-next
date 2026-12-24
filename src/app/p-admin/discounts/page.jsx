@@ -5,7 +5,7 @@ import Table from "@/components/templates/p-admin/discount/Table";
 import discountsModel from "@/models/Discount";
 import connectToDB from "@/configs/db";
 async function Discount() {
-  connectToDB();
+  await connectToDB();
   const discounts = await discountsModel.find({});
   return (
     <Layout>

@@ -2,7 +2,7 @@
 import styles from "./../p-user/sidebar.module.css";
 import { ImReply } from "react-icons/im";
 import { FaComments, FaHeart, FaShoppingBag, FaUsers } from "react-icons/fa";
-import { MdOutlineAttachMoney } from "react-icons/md";
+import { MdArticle, MdOutlineAttachMoney } from "react-icons/md";
 import { MdSms } from "react-icons/md";
 import { usePathname, useRouter } from "next/navigation";
 import { TbListDetails } from "react-icons/tb";
@@ -80,6 +80,10 @@ const Sidebar = ({ userInfo }) => {
             <Link href={"/p-admin/discounts"}>
               <MdOutlineAttachMoney />
               تخفیفات
+            </Link>
+            <Link href={"/p-admin/article"}>
+              <MdArticle />
+              مقالات
             </Link>
           </>
         )}

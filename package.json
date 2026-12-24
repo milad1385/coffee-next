@@ -27,5 +27,8 @@
     "sweetalert": "^2.1.2",
     "swiper": "^11.0.4",
     "yup": "^1.4.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
   }
 }

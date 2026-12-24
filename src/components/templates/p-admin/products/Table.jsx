@@ -1,11 +1,7 @@
 "use client";
-import React from "react";
-import styles from "./../comments/table.module.css";
-import { useRouter } from "next/navigation";
 import { FaRegStar, FaStar } from "react-icons/fa";
+import styles from "./../comments/table.module.css";
 export default function DataTable({ products, title }) {
-  const router = useRouter();
-
   return (
     <div className={styles.main_container}>
       <div>

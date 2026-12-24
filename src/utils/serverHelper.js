@@ -3,7 +3,7 @@ const { cookies } = require("next/headers");
 import { verifyAccessToken, verifyResfreshToken } from "@/utils/auth";
 import usersModel from "@/models/User";
 const authUser = async () => {
-  connectToDB();
+  await connectToDB();
   const token = cookies().get("accessToken")?.value;
 
   if (!token) {

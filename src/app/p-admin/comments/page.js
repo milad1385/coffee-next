@@ -5,7 +5,7 @@ import Table from "@/components/templates/p-admin/comments/Table";
 import CommentModel from "@/models/Comment";
 import connectToDB from "@/configs/db";
 const Comments = async () => {
-  connectToDB();
+  await connectToDB();
   const comments = await CommentModel.find({})
     .populate("product", "title")
     .sort({ createdAt: -1 });

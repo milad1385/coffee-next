@@ -3,7 +3,7 @@ import styles from "./order.module.css";
 
 const Order = () => {
   return (
-    <Link href={`/product/123`} className={styles.card}>
+    <Link href={`/p-user/orders/1`} className={styles.card}>
       <div>
         <div>
           <p className={styles.orderTitle}>سفارش 46565#</p>
