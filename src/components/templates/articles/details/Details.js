@@ -13,8 +13,11 @@ import styles from "./details.module.css";
 
 import React from "react";
 import Image from "next/image";
+import connectToDB from "@/configs/db";
+import Article from "@/models/Article";
 
-function Details({ article }) {
+async function Details({ article }) {
+  await connectToDB();
   const day = new Date(article?.createdAt).toLocaleDateString("fa-IR", {
     day: "numeric",
   });
@@ -22,6 +25,22 @@ function Details({ article }) {
   const month = new Date(article?.createdAt).toLocaleDateString("fa-IR", {
     month: "long",
   });
+
+  const articles = await Article.find({});
+  const mainArticleIndex = articles.findIndex(
+    (a) => a._id.toString() === article._id.toString(),
+  );
+
+  const nextArticle =
+    mainArticleIndex >= articles.length - 1
+      ? articles[0]
+      : articles[mainArticleIndex + 1];
+
+  const prevArticle =
+    mainArticleIndex <= 0
+      ? articles[articles.length - 1]
+      : articles[mainArticleIndex - 1];
+
   return (
     <>
       <p className={styles.tag}>{article?.category}</p>
@@ -51,9 +70,7 @@ function Details({ article }) {
           className={styles.mainImageArticle}
         />
       </div>
-      <section className={styles.sectionParagraph}>
-        {article.longDesc}
-      </section>
+      <section className={styles.sectionParagraph}>{article.longDesc}</section>
 
       <div className={styles.contents}>
         <div className={styles.icons}>
@@ -75,12 +92,14 @@ function Details({ article }) {
         </div>
         <div className={styles.more_articles}>
           <div className={styles.prev_article}>
-            <Link href={"/article/134"} className={styles.icon}>
+            <Link href={`/blog/${prevArticle.slug}`} className={styles.icon}>
               <FaAngleLeft />
             </Link>
             <div>
               <p>قدیمی تر</p>
-              <Link href={"/article/134"}>مصرف قهوه با شیر</Link>
+              <Link href={`/blog/${prevArticle.slug}`}>
+                {prevArticle.title}
+              </Link>
             </div>
           </div>
           <Link className={styles.link} href={"/articles"}>
@@ -88,12 +107,14 @@ function Details({ article }) {
           </Link>
 
           <div className={styles.next_article}>
-            <Link href={"/article/134"} className={styles.icon}>
+            <Link href={`/blog/${nextArticle.slug}`} className={styles.icon}>
               <FaAngleRight />
             </Link>
             <div>
               <p>جدید تر</p>
-              <Link href={"/article/134"}>معایب و مزایا نوشیدن قهوه</Link>
+              <Link href={`/blog/${nextArticle.slug}`}>
+                {nextArticle.title}
+              </Link>
             </div>
           </div>
         </div>
