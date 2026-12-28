@@ -37,6 +37,10 @@
 
 .sectionParagraph {
   text-align: justify;
+  direction: rtl;
+  color: #5e5b5b;
+  line-height: 2.5;
+  padding-bottom: 20px;
 }
 .author img {
   width: 20px;

@@ -14,13 +14,18 @@ import styles from "./details.module.css";
 import React from "react";
 import Image from "next/image";
 
-function Details() {
+function Details({ article }) {
+  const day = new Date(article?.createdAt).toLocaleDateString("fa-IR", {
+    day: "numeric",
+  });
+
+  const month = new Date(article?.createdAt).toLocaleDateString("fa-IR", {
+    month: "long",
+  });
   return (
     <>
-      <p className={styles.tag}>قهوه</p>
-      <p className={styles.title}>
-        روش تهیه قهوه با شیر چگونه است ؟ و چطور می شود تهیه کرد
-      </p>
+      <p className={styles.tag}>{article?.category}</p>
+      <p className={styles.title}>{article.title}</p>
       <div className={styles.author}>
         <p>نویسنده</p>
         <Image
@@ -30,16 +35,16 @@ function Details() {
           height={1080}
           className={styles.avatar}
         />
-        <p>محمد اکبری</p>
+        <p>{article?.author?.name}</p>
       </div>
 
       <div className={styles.main_img}>
         <div class={styles.date}>
-          <span>2</span>
-          <span>تیر</span>
+          <span>{day}</span>
+          <span>{month}</span>
         </div>
         <Image
-          src="/images/articles/blog-1.png"
+          src={article.cover}
           alt="article1"
           width={1920}
           height={1080}
@@ -47,40 +52,7 @@ function Details() {
         />
       </div>
       <section className={styles.sectionParagraph}>
-        <p>
-          تحقیقات جدید حاکی از آن است که در واقع خود تجربه نوشیدن قهوه موجب
-          هوشیاری و کارایی بیشتر ذهن می شود نه فقط کافئین موجود در آن. محققان با
-          این فرضیه که «قهوه ضرروی برای صبحانه» که میلیاردها نفر در سراسر جهان
-          از آن لذت می برند ممکن است دارونما باشد، روی افرادی که به طور منظم
-          قهوه می نوشند، MRI انجام دادند تا فعالیت عملکردی مغز آنها را ارزیابی
-          کنند.
-        </p>
-        <p>
-          تیم تحقیقاتی مستقر در پرتغال از شرکت کنندگان در این تحقیق، خواست تا
-          قبل از انجام MRI از مصرف قهوه یا کافئین خودداری کنند. به یک گروه از
-          شرکت کنندگان، کافئین به شکل شیمیایی ساده داده شد در حالی که به گروه
-          دیگر یک فنجان قهوه کافئین دار تقریبا شبیه قهوه ای که هر روز نوشیدن آن
-          را تجربه می کنند، داده شد. سپس از شرکت کنندگان خواسته شد هنگام انجام
-          اسکن ام آر آی آرام باشند و اجازه دهند ذهنشان آزادانه فکر کند.
-        </p>
-        <p>
-          اسکن‌ها نشان دادند که فعالیت در شبکه حالت پیش‌فرض مغز (DMN) – که با
-          درونگرایی و خویشتن اندیشی مرتبط است، در هر دو گروه از شرکت‌کنندگان
-          کاهش یافت و در عین حال، پاسخ به محرک‌های خارجی افرایش یافت. این نتایج،
-          نشان می دهد که مصرف کافئین یا یک فنجان قهوه “افراد را برای تغییر وضعیت
-          از حالت استراحت به انجام وظایف آماده تر می کند.”
-        </p>
-        <p>
-          البته،MRI یک تمایز قابل توجه را نیز بین دو گروه نشان داد. در افرادی که
-          یک فنجان قهوه نوشیده بودند، ارتباط شبکه عصبی بین «شبکه بصری بالاتر-
-          higher visual network » و «شبکه کنترل اجرایی صحیح- right executive
-          control network » دیده شد. این شبکه ها، بخش‌هایی از مغز هستند که با
-          حافظه فعال، کنترل شناختی و رفتار هدف‌دار مرتبط هستند.
-        </p>
-        <p>
-          اما گروهی که بدون تجربه نوشیدن قهوه صرفا کافئین مصرف کرده بودند، این
-          افزایش در فعالیت عصبی را تجربه نکرده بودند.
-        </p>
+        {article.longDesc}
       </section>
 
       <div className={styles.contents}>
