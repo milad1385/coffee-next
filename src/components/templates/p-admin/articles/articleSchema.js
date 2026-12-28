@@ -5,6 +5,10 @@ const schema = yup.object({
     .string()
     .required("عنوان مقاله الزامی است")
     .min(3, "عنوان باید حداقل ۳ کاراکتر باشد"),
+  slug: yup
+    .string()
+    .required("اسلاگ مقاله الزامی است")
+    .min(3, "اسلاگ باید حداقل ۳ کاراکتر باشد"),
   shortDesc: yup
     .string()
     .required("توضیحات کوتاه الزامی است")
