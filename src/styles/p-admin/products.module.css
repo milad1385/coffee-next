@@ -135,6 +135,18 @@
   line-height: 1.6;
 }
 
+.create_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px !important;
+}
+
+.create_btn:disabled {
+  background-color: #795958;
+  cursor: default;
+}
+
 @media (max-width: 567px) {
   .add_product {
     grid-template-columns: 1fr;
