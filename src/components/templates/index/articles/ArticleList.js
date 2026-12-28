@@ -27,7 +27,6 @@ function ArticleList({ articles }) {
         }}
         dir="rtl"
         autoplay={{ delay: 1500, disableOnInteraction: false }}
-        //   rewind={true}
         loop={true}
         navigation={true}
         modules={[Navigation, Autoplay]}
