@@ -2,11 +2,21 @@ import Breadcrumb from "@/components/modules/breadcrumb/Breadcrumb";
 import Footer from "@/components/modules/footer/Footer";
 import Navbar from "@/components/modules/navbar/Navbar";
 import Pagination from "@/components/modules/product/Pagination";
-import Card from "@/components/templates/index/articles/Article";
+import Article from "@/components/templates/index/articles/Article";
 import styles from "@/styles/articles.module.css";
+import ArticleModel from "@/models/Article";
 
-const page = ({ searchParams }) => {
+const page = async ({ searchParams }) => {
   const page = searchParams.page || 1;
+  const articles = await ArticleModel.find({})
+    .populate("author", "name")
+    .limit(6)
+    .skip((page - 1) * 6)
+    .lean();
+
+  const articlesCount = await ArticleModel.countDocuments({});
+
+  const totalPages = Math.ceil(articlesCount / 6);
 
   return (
     <div>
@@ -14,14 +24,11 @@ const page = ({ searchParams }) => {
       <Breadcrumb route={"اخبار و مقالات"} />
       <main className={styles.container}>
         <div className={styles.articles}>
-          <Card />
-          <Card />
-          <Card />
-          <Card />
-          <Card />
-          <Card />
+          {articles.map((article) => (
+            <Article key={article._id} {...article} />
+          ))}
         </div>
-        <Pagination totalPages={10} currentPage={+page} />
+        <Pagination totalPages={totalPages} currentPage={+page} />
       </main>
 
       <Footer />

@@ -25,7 +25,7 @@ const Footer = () => {
           </div>
           <div className={styles.description}>
             <FaEnvelope />
-            <p>set-coffee.com</p>
+            <a href="https://coffeeset.vercel.app">coffeeset.vercel.app</a>
           </div>
         </section>
 
