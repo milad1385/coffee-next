@@ -7,7 +7,7 @@ const Breadcrumb = ({ route }) => {
       <div className={styles.breadcrumb_title}>
         <Link href={"/"}>خانه</Link>
         <span>/</span>
-        <p>{route}</p>
+        <p>{"..." + route.slice(0, 35)}</p>
       </div>
     </div>
   );
