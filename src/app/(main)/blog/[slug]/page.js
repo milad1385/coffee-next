@@ -3,6 +3,7 @@ import Footer from "@/components/modules/footer/Footer";
 import Navbar from "@/components/modules/navbar/Navbar";
 import Comment from "@/components/templates/articles/comment/Comment";
 import Details from "@/components/templates/articles/details/Details";
+import connectToDB from "@/configs/db";
 import Article from "@/models/Article";
 import styles from "@/styles/article.module.css";
 import { notFound } from "next/navigation";
@@ -11,6 +12,7 @@ import React from "react";
 
 async function page({ params }) {
   const slug = params.slug;
+  await connectToDB()
   const article = await Article.findOne({ slug })
     .populate("author", "name")
     .lean();
