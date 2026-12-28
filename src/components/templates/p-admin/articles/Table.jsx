@@ -4,6 +4,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import styles from "./../comments/table.module.css";
 import { showSwal } from "@/utils/helper";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function ArticleTable({ articles, title }) {
   const router = useRouter();
@@ -101,9 +102,12 @@ export default function ArticleTable({ articles, title }) {
                 <td>{article.readingTime.toLocaleString("fa")} دقیقه</td>
                 <td>{formatDate(article.createdAt)}</td>
                 <td>
-                  <button type="button" className={styles.edit_btn}>
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    className={styles.edit_btn}
+                  >
                     مشاهده
-                  </button>
+                  </Link>
                 </td>
                 <td>
                   <button
