@@ -1,15 +1,17 @@
 "use client";
-import React, { useState } from "react";
+import Spinner from "@/components/modules/spinner/Spinner";
 import styles from "@/styles/p-admin/products.module.css";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import schema from "./articleSchema";
 import { showSwal } from "@/utils/helper";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import schema from "./articleSchema";
 
 function AddArticle({ adminId }) {
   const router = useRouter();
   const [cover, setCover] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const {
     register,
     handleSubmit,
@@ -27,7 +29,6 @@ function AddArticle({ adminId }) {
   };
 
   const createArticle = async (data) => {
-    console.log(data);
     const formData = new FormData();
 
     if (cover) {
@@ -42,19 +43,23 @@ function AddArticle({ adminId }) {
     formData.append("tags", data.tags);
     formData.append("readingTime", data.readingTime);
     formData.append("isPublished", data.isPublished);
+    formData.append("slug", data.slug);
 
+    setIsLoading(true);
     const res = await fetch(`/api/articles`, {
       method: "POST",
       body: formData,
     });
 
     if (res.status === 201) {
+      setIsLoading(false);
       showSwal("مقاله با موفقیت ساخته شد", "success", "خیلی هم عالی", () => {
         reset();
         setCover(null);
         router.refresh();
       });
     } else {
+      setIsLoading(false);
       showSwal("خطا در ایجاد مقاله", "error", "متاسفیم");
     }
   };
@@ -72,6 +77,7 @@ function AddArticle({ adminId }) {
           <div>
             <input
               type="text"
+              disabled={isLoading}
               placeholder="عنوان مقاله را وارد کنید ..."
               {...register("title")}
             />
@@ -83,6 +89,19 @@ function AddArticle({ adminId }) {
           <div>
             <input
               type="text"
+              disabled={isLoading}
+              placeholder="اسلاگ مقاله را وارد کنید ..."
+              {...register("slug")}
+            />
+            {errors.title && (
+              <p className={styles.empty_msg}>{errors.slug.message}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              type="text"
+              disabled={isLoading}
               placeholder="توضیحات کوتاه مقاله را وارد کنید ..."
               {...register("shortDesc")}
             />
@@ -94,6 +113,7 @@ function AddArticle({ adminId }) {
           <div>
             <input
               type="text"
+              disabled={isLoading}
               placeholder="توضیحات کامل مقاله را وارد کنید ..."
               {...register("longDesc")}
             />
@@ -105,6 +125,7 @@ function AddArticle({ adminId }) {
           <div>
             <input
               type="text"
+              disabled={isLoading}
               placeholder="دسته بندی مقاله را وارد کنید ..."
               {...register("category")}
             />
@@ -116,6 +137,7 @@ function AddArticle({ adminId }) {
           <div>
             <input
               type="text"
+              disabled={isLoading}
               placeholder="تگ های مقاله را وارد کنید ..."
               {...register("tags")}
             />
@@ -127,12 +149,17 @@ function AddArticle({ adminId }) {
           <div>
             <input
               type="text"
+              disabled={isLoading}
               placeholder="زمان مطالعه (دقیقه) را وارد کنید ..."
               {...register("readingTime")}
             />
             {errors.readingTime && (
               <p className={styles.empty_msg}>{errors.readingTime.message}</p>
             )}
+          </div>
+
+          <div>
+            <input multiple type="file" onChange={(e) => handleUpload(e)} />
           </div>
 
           <div className={styles.status_group}>
@@ -180,12 +207,15 @@ function AddArticle({ adminId }) {
               <p className={styles.empty_msg}>{errors.isPublished.message}</p>
             )}
           </div>
+          <div></div>
 
-          <div>
-            <input multiple type="file" onChange={(e) => handleUpload(e)} />
-          </div>
-
-          <button type="submit">ایجاد مقاله</button>
+          <button
+            type="submit"
+            disabled={isLoading}
+            className={styles.create_btn}
+          >
+            {isLoading ? <Spinner /> : "ایجاد مقاله"}
+          </button>
         </form>
       </div>
     </>
