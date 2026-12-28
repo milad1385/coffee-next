@@ -11,7 +11,15 @@ import {
 } from "react-icons/fa";
 import Image from "next/image";
 
-const Card = () => {
+const Card = ({ title, category, slug, author, createdAt }) => {
+  const day = new Date(createdAt).toLocaleDateString("fa-IR", {
+    day: "numeric",
+  });
+
+  const month = new Date(createdAt).toLocaleDateString("fa-IR", {
+    month: "long",
+  });
+
   return (
     <div className={styles.card}>
       <Link className={styles.img_container} href={"/blog/123"}>
@@ -23,13 +31,13 @@ const Card = () => {
         />
       </Link>
       <div className={styles.date}>
-        <span>2</span>
-        <span>تیر</span>
+        <span>{day}</span>
+        <span>{month}</span>
       </div>
       <div className={styles.details}>
-        <span className={styles.tag}>قهوه</span>
-        <Link href={"/blog/123"} className={styles.title}>
-          روش تهیه قهوه با شیر
+        <span className={styles.tag}>{category}</span>
+        <Link href={`/blog/${slug}`} className={styles.title}>
+          {title}
         </Link>
         <div>
           <p>نویسنده</p>
@@ -40,7 +48,7 @@ const Card = () => {
             height={1080}
             className={styles.avatar}
           />
-          <p>محمد اکبری</p>
+          <p>{author.name}</p>
           <div>
             <MdOutlineSms />
             <span>0</span>
