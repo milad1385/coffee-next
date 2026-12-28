@@ -4,6 +4,7 @@ import { MdOutlineCopyright } from "react-icons/md";
 import { FaEnvelope, FaLaptop, FaMap, FaRegHeart } from "react-icons/fa";
 import Article from "./Article";
 import Link from "next/link";
+import ArticleSection from "./ArticleSection";
 const Footer = () => {
   return (
     <footer className={styles.footer}>
@@ -28,26 +29,7 @@ const Footer = () => {
           </div>
         </section>
 
-        <section>
-          <h4 className={styles.articles}>جدیدترین نوشته ها</h4>
-          <Article
-            href={"/article/123"}
-            data="۱۷ آبان ۱۴۰۲ "
-            comments="بدون دیدگاه"
-            img="/images/articles/blog-1.png"
-            title="افزایش انرژی با پودر قهوه فوری"
-          />
-
-          <hr />
-
-          <Article
-            href={"/article/123"}
-            data="۱۷ آبان ۱۴۰۲ "
-            comments="بدون دیدگاه"
-            img="/images/articles/blog-2.png"
-            title="افزایش انرژی با پودر قهوه فوری"
-          />
-        </section>
+        <ArticleSection />
 
         <ul className={styles.links}>
           <div>
@@ -88,8 +70,7 @@ const Footer = () => {
       <hr />
       <div className={`container ${styles.copy}`}>
         <p className={styles.copyRight}>
-          تمام حقوق متعلق است به{" "}
-          <strong>میلاد سلامیان</strong> است
+          تمام حقوق متعلق است به <strong>میلاد سلامیان</strong> است
           <MdOutlineCopyright className={styles.copyRightIcon} />
         </p>
       </div>
