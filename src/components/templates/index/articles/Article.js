@@ -11,7 +11,7 @@ import {
 } from "react-icons/fa";
 import Image from "next/image";
 
-const Card = ({ title, category, slug, author, createdAt }) => {
+const Card = ({ title, category, slug, author, createdAt, cover }) => {
   const day = new Date(createdAt).toLocaleDateString("fa-IR", {
     day: "numeric",
   });
@@ -23,12 +23,7 @@ const Card = ({ title, category, slug, author, createdAt }) => {
   return (
     <div className={styles.card}>
       <Link className={styles.img_container} href={"/blog/123"}>
-        <Image
-          src="/images/articles/blog-1.png"
-          alt="article1"
-          width={1920}
-          height={1080}
-        />
+        <Image src={cover} alt={title} width={1920} height={1080} />
       </Link>
       <div className={styles.date}>
         <span>{day}</span>
