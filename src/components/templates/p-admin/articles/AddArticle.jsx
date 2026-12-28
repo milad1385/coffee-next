@@ -51,16 +51,18 @@ function AddArticle({ adminId }) {
       body: formData,
     });
 
+    const resData = await res.json();
+
     if (res.status === 201) {
       setIsLoading(false);
-      showSwal("مقاله با موفقیت ساخته شد", "success", "خیلی هم عالی", () => {
+      showSwal(resData.message, "success", "خیلی هم عالی", () => {
         reset();
         setCover(null);
         router.refresh();
       });
     } else {
       setIsLoading(false);
-      showSwal("خطا در ایجاد مقاله", "error", "متاسفیم");
+      showSwal(resData.message, "error", "متاسفیم");
     }
   };
 
