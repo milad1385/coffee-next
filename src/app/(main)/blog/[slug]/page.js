@@ -12,7 +12,7 @@ import React from "react";
 
 async function page({ params }) {
   const slug = params.slug;
-  await connectToDB()
+  await connectToDB();
   const article = await Article.findOne({ slug })
     .populate("author", "name")
     .lean();
