@@ -102,7 +102,7 @@ async function Details({ article }) {
               </Link>
             </div>
           </div>
-          <Link className={styles.link} href={"/articles"}>
+          <Link className={styles.link} href={"/blog"}>
             <IoGridOutline />
           </Link>
 
