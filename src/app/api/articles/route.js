@@ -19,6 +19,7 @@ export async function POST(req) {
     const tagsRaw = formData.get("tags");
     const readingTime = formData.get("readingTime");
     const isPublished = formData.get("isPublished");
+    const slug = formData.get("slug");
     const coverFile = formData.get("cover");
 
     // اعتبارسنجی فیلدهای ضروری
@@ -56,8 +57,18 @@ export async function POST(req) {
       );
     }
 
-    // تبدیل isPublished به boolean
     const published = isPublished === "true" || isPublished === "on";
+
+    const isExistArticle = await Article.findOne({ slug });
+
+    if (isExistArticle) {
+      console.log("has has has !!!");
+
+      return NextResponse.json(
+        { message: "مقاله ای با این اسلاگ وجود دارد" },
+        { status: 400 },
+      );
+    }
 
     // ذخیره تصویر کاور
     const buffer = Buffer.from(await coverFile.arrayBuffer());
@@ -83,6 +94,7 @@ export async function POST(req) {
       readingTime: Number(readingTime),
       isPublished: published,
       cover: coverPath,
+      slug,
     });
 
     return NextResponse.json(
