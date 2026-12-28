@@ -8,6 +8,12 @@ const articleSchema = new mongoose.Schema(
       trim: true,
       minlength: [3, "عنوان باید حداقل ۳ کاراکتر باشد"],
     },
+    slug: {
+      type: String,
+      required: [true, "اسلاگ مقاله الزامی است"],
+      trim: true,
+      minlength: [3, "اسلاگ باید حداقل ۳ کاراکتر باشد"],
+    },
     shortDesc: {
       type: String,
       required: [true, "توضیحات کوتاه الزامی است"],
