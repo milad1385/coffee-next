@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-
+import "@/models/User";
 const articleSchema = new mongoose.Schema(
   {
     title: {
